@@ -448,7 +448,7 @@ body.glow-theme #features { --panel: #170c07; }
 .sk3 { position: relative; margin-top: 1.5rem; border-radius: 12px; overflow: hidden; }
 .sk3 video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .sk4 { position: relative; height: 235px; margin-top: 0.6rem; }
-#globe-canvas { position: absolute; width: 600px; height: 600px; max-width: none; right: -150px; bottom: -445px; }
+#globe-canvas { position: absolute; width: 600px; height: 600px; max-width: none; right: -130px; bottom: -400px; }
 @media (max-width: 760px) { #globe-canvas { right: -230px; } }
 </style>
 </head>
@@ -1548,26 +1548,26 @@ if (globeCanvas) {
     const startGlobe = async () => {
         try {
             const { default: createGlobe } = await import('https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm');
-            let phi = 0;
+            let phi = 1.6;
             createGlobe(globeCanvas, {
                 devicePixelRatio: 2,
                 width: 600 * 2,
                 height: 600 * 2,
-                phi: 0,
+                phi: 1.6,
                 theta: 0.25,
                 dark: 1,
                 diffuse: 1.2,
-                mapSamples: 4000,
+                mapSamples: 16000,
                 mapBrightness: 6,
-                baseColor: [0.16, 0.23, 0.28],
+                baseColor: [0.34, 0.39, 0.45],
                 markerColor: [0.34, 0.65, 1],
                 glowColor: [0.55, 0.75, 1],
                 markers: [
-                    { location: [39.7392, -104.9903], size: 0.1 },
-                    { location: [40.7128, -74.006], size: 0.05 },
-                    { location: [37.7595, -122.4367], size: 0.04 },
-                    { location: [41.8781, -87.6298], size: 0.04 },
-                    { location: [30.2672, -97.7431], size: 0.04 }
+                    { location: [39.7392, -104.9903], size: 0.12 },
+                    { location: [40.7128, -74.006], size: 0.06 },
+                    { location: [37.7595, -122.4367], size: 0.05 },
+                    { location: [41.8781, -87.6298], size: 0.05 },
+                    { location: [30.2672, -97.7431], size: 0.05 }
                 ],
                 onRender: (state) => {
                     state.phi = phi;
