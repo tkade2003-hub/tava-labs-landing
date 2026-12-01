@@ -108,6 +108,8 @@
    stalls the CSS loader during the production build. */
 @source not "../public/velvet-plum";
 @source not "../../public/velvet-plum";
+@source not "../public/boost-yourself-preview.html";
+@source not "../../public/boost-yourself-preview.html";
 
 @custom-variant dark (&:is(.dark *));
 
