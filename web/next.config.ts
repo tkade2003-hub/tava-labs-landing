@@ -29,6 +29,18 @@ const nextConfig: NextConfig = {
       fallback: [],
     };
   },
+  async headers() {
+    return [
+      {
+        source: "/boost-yourself",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
+      {
+        source: "/boost-yourself-preview.html",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
+    ];
+  },
   async redirects() {
     return [
     { source: "/index.html", destination: "/", permanent: true },
