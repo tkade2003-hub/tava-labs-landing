@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { LampContainer } from "@/components/ui/lamp";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { Timeline } from "@/components/ui/timeline";
-import { BackgroundBeams } from "@/components/ui/background-beams";
+import { BeamsSection } from "./beams-section";
 import { VESSEL_TEAL, VESSEL_CORAL } from "./vessel-data";
 
 type Flavor = "serum" | "glow";
@@ -413,9 +413,7 @@ export default function BoostYourselfPage() {
       </section>
 
       {/* FORMULA — Aceternity Background Beams + Card Hover Effect */}
-      <section id="formula" className="relative overflow-hidden py-24 lg:py-28">
-        <BackgroundBeams className="opacity-50" />
-        <div className="relative z-10 mx-auto max-w-6xl px-5">
+      <BeamsSection>
           <p
             className={`text-[12px] font-bold uppercase tracking-[0.35em] ${accentText}`}
           >
@@ -439,8 +437,7 @@ export default function BoostYourselfPage() {
             }))}
             className="md:grid-cols-2 lg:grid-cols-4"
           />
-        </div>
-      </section>
+      </BeamsSection>
 
       {/* PROTOCOL — Aceternity Timeline */}
       <section className="relative">
