@@ -1148,18 +1148,15 @@ setTimeout(() => {
 }, 7000);
 </script>
 <script type="module">
-// Hero vessel in Three.js: emissive panel and liquid materials pushed
-// past the bloom threshold, an UnrealBloom pass over the whole vessel,
-// and a shell of drifting particles around it. Flavor switches spin the
-// vessel with the same timing as the page swap and recolor the
-// particles and light.
+// Hero vessel in Three.js: emissive panel and liquid materials, an
+// additive glow halo standing in for bloom (a postprocessing bloom
+// pass destroys the canvas alpha and turns the hero into an opaque
+// box), and a shell of drifting particles around it. Flavor switches
+// spin the vessel with the same timing as the page swap and recolor
+// the particles, halo, and light.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const canvas = document.getElementById('product-model');
 if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
@@ -1176,7 +1173,7 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
     const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.position.set(2.5, 3.5, 4);
     scene.add(key);
-    const tint = new THREE.PointLight(0x7fd0ff, 30, 0, 2);
+    const tint = new THREE.PointLight(0x7fd0ff, 14, 0, 2);
     scene.add(tint);
 
     const FLAVOR_RGB = {
@@ -1222,6 +1219,23 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
+    // Glow halo: two additive sprites, one behind the vessel for the
+    // halo ring and one in front for the panel bloom. They live inside
+    // the transparent scene, so the canvas keeps its alpha and never
+    // becomes an opaque box the way a postprocessing bloom pass did.
+    const haloMat = new THREE.SpriteMaterial({
+        map: makeSprite(), color: curTint.clone(), transparent: true,
+        opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const halo = new THREE.Sprite(haloMat);
+    scene.add(halo);
+    const faceMat = new THREE.SpriteMaterial({
+        map: makeSprite(), color: curTint.clone(), transparent: true,
+        opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const face = new THREE.Sprite(faceMat);
+    scene.add(face);
+
     // Load both vessels up front so the mid spin swap is instant.
     const loader = new GLTFLoader();
     const models = {};
@@ -1241,8 +1255,8 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
             if (o.isMesh) {
                 const mats = Array.isArray(o.material) ? o.material : [o.material];
                 mats.forEach(m => {
-                    if (m.name === 'glow') { m.emissiveIntensity = 2.3; emissives[flavor].push({ m, base: 2.3 }); }
-                    if (m.name === 'panel') { m.emissiveIntensity = 1.45; emissives[flavor].push({ m, base: 1.45 }); }
+                    if (m.name === 'glow') { m.emissiveIntensity = 1.7; emissives[flavor].push({ m, base: 1.7, amp: 0.22 }); }
+                    if (m.name === 'panel') { m.emissiveIntensity = 1.25; emissives[flavor].push({ m, base: 1.25, amp: 0.07 }); }
                 });
             }
         });
@@ -1258,6 +1272,10 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
         fitDist = (size.y / 2) / Math.tan(THREE.MathUtils.degToRad(15)) * 1.5;
         tint.position.set(size.y * 0.7, size.y * 0.35, size.y * 1.05);
         pMat.size = size.y * 0.04;
+        halo.scale.set(size.y * 2.3, size.y * 2.3, 1);
+        halo.position.set(0, 0, -size.y * 0.32);
+        face.scale.set(size.y * 1.15, size.y * 1.15, 1);
+        face.position.set(0, size.y * 0.02, size.y * 0.3);
         models.serum.visible = true;
         const g2 = await loader.loadAsync(VESSEL.glow);
         prep(g2, 'glow');
@@ -1290,12 +1308,6 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
         mouse.y = e.clientY / window.innerHeight - 0.5;
     });
 
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(1024, 1024), 0.85, 0.55, 0.62);
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-
     function resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
@@ -1303,8 +1315,6 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
             renderer.setPixelRatio(dpr);
             renderer.setSize(w, h, false);
-            composer.setPixelRatio(dpr);
-            composer.setSize(w, h);
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
         }
@@ -1354,13 +1364,17 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
         // Emissive pulse on the live flavor
         const t = now / 1000;
         (emissives[currentFlavor] || []).forEach((en, i) => {
-            en.m.emissiveIntensity = en.base + Math.sin(t * 1.7 + i * 1.3) * 0.3;
+            en.m.emissiveIntensity = en.base + Math.sin(t * 1.7 + i * 1.3) * en.amp;
         });
 
         // Particles rise and sway, colors crossfade with the flavor
         curTint.lerp(tgtTint, 0.06);
         pMat.color.copy(curTint);
         tint.color.copy(curTint);
+        haloMat.color.copy(curTint);
+        faceMat.color.copy(curTint);
+        haloMat.opacity = 0.46 + Math.sin(t * 1.7) * 0.07;
+        faceMat.opacity = 0.36 + Math.sin(t * 1.7) * 0.05;
         for (let i = 0; i < P_COUNT; i++) {
             const d = pData[i];
             d.y += d.spd * dt;
@@ -1373,7 +1387,7 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
         }
         pGeo.attributes.position.needsUpdate = true;
 
-        composer.render();
+        renderer.render(scene, camera);
         if (models.serum) window.__vesselReady = true;
     })(performance.now());
 }
