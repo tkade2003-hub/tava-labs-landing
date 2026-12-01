@@ -45,7 +45,7 @@ body.glow-theme {
 }
 
 #bubbles-container {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 0; overflow: hidden;
 }
 
@@ -363,11 +363,29 @@ body { overflow-x: hidden; overflow-y: auto; min-height: 100vh; }
     #lamp-model { height: 400px; }
     .lamp-glow { width: 340px; height: 340px; top: 150px; }
 }
+
+/* Ribbon gradient shader section, directly under the hero */
+.ribbon-section {
+    position: relative; height: 460px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; background: #041824;
+}
+#ribbon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ribbon-content { position: relative; z-index: 10; padding: 0 1.5rem; pointer-events: none; }
+.ribbon-kicker {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.35em;
+    text-transform: uppercase; color: rgba(255, 255, 255, 0.85);
+}
+.ribbon-name {
+    margin-top: 0.9rem; font-family: var(--font-heading); font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.02; color: #fff;
+    text-shadow: 0 4px 34px rgba(0, 0, 0, 0.45);
+}
+.ribbon-line { margin-top: 0.8rem; font-size: 1.02rem; color: rgba(255, 255, 255, 0.88); }
+@media (max-width: 760px) { .ribbon-section { height: 380px; } }
 </style>
 </head>
 <body>
-<div id="bubbles-container"></div>
-
 <header class="header">
     <div class="logo"><span>tava<span class="dot">.</span></span></div>
     <nav class="nav glass">
@@ -381,6 +399,7 @@ body { overflow-x: hidden; overflow-y: auto; min-height: 100vh; }
 </header>
 
 <main class="hero">
+    <div id="bubbles-container"></div>
     <div class="hero-content">
         <div class="leaves-container">
             <model-viewer class="leaf l1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="45deg 75deg 105%"></model-viewer>
@@ -475,6 +494,15 @@ body { overflow-x: hidden; overflow-y: auto; min-height: 100vh; }
         </div>
     </div>
 </main>
+
+<section class="ribbon-section" id="ribbon">
+    <canvas id="ribbon-canvas"></canvas>
+    <div class="ribbon-content">
+        <p class="ribbon-kicker" id="ribbon-kicker">Now viewing · Research Series 001</p>
+        <h2 class="ribbon-name" id="ribbon-name">PDRN Brightening Serum</h2>
+        <p class="ribbon-line" id="ribbon-line">Brewed for brighter, smoother skin.</p>
+    </div>
+</section>
 
 <section class="lab-section" id="formula">
     <p class="lab-kicker reveal" id="formula-kicker">Formula File 001 / Tava Laboratories</p>
@@ -628,7 +656,10 @@ async function switchFlavor(flavor) {
             ],
             statSize: "30 ml",
             lampHead: "Look alive.",
-            lampSub: "PDRN Brightening Serum · $49 · Net Wt. 1 fl oz (30ml)"
+            lampSub: "PDRN Brightening Serum · $49 · Net Wt. 1 fl oz (30ml)",
+            ribbonKicker: "Now viewing · Research Series 001",
+            ribbonName: "PDRN Brightening Serum",
+            ribbonLine: "Brewed for brighter, smoother skin."
         },
         glow: {
             desc: "Fresh from the Tava laboratory. <br> One glowing vessel of Peptide Moisturizer, <br> brewed for deep daily moisture and softer, calmer skin. <br> Two minutes, morning and night. Apply, and stay luminous.",
@@ -649,7 +680,10 @@ async function switchFlavor(flavor) {
             ],
             statSize: "50 ml",
             lampHead: "Stay luminous.",
-            lampSub: "Peptide Moisturizer · $27.99 · Net Wt. 1.7 fl oz (50ml)"
+            lampSub: "Peptide Moisturizer · $27.99 · Net Wt. 1.7 fl oz (50ml)",
+            ribbonKicker: "Now viewing · Research Series 002",
+            ribbonName: "Peptide Moisturizer",
+            ribbonLine: "Brewed for deep daily moisture and softer, calmer skin."
         }
     };
     const productCopy = COPY[flavor];
@@ -687,6 +721,13 @@ async function switchFlavor(flavor) {
         document.querySelectorAll('.pill').forEach(p => {
             p.classList.toggle('active', p.dataset.goto === flavor);
         });
+        const ribbonKickerEl = document.querySelector('#ribbon-kicker');
+        if (ribbonKickerEl) ribbonKickerEl.textContent = productCopy.ribbonKicker;
+        const ribbonNameEl = document.querySelector('#ribbon-name');
+        if (ribbonNameEl) ribbonNameEl.textContent = productCopy.ribbonName;
+        const ribbonLineEl = document.querySelector('#ribbon-line');
+        if (ribbonLineEl) ribbonLineEl.textContent = productCopy.ribbonLine;
+        if (window.__setRibbonFlavor) window.__setRibbonFlavor(flavor);
     }
 
     // 1. Background animation
@@ -936,6 +977,146 @@ document.querySelectorAll('.pill').forEach(pill => {
         if (target) target.click();
     });
 });
+</script>
+<script>
+// RibbonGradientShader, the component Vashon supplied, running as WebGL
+// on this page. His fragment shader arrived cut off mid loop; the blob
+// weighting and final composite below complete it per his doc comment:
+// five soft blobs spread along the band, drifting slowly.
+(function () {
+    const canvas = document.getElementById('ribbon-canvas');
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+    if (!gl) return;
+
+    const VERT = `
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`;
+    const FRAG = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec3 u_cols[5];
+uniform vec3 u_bg;
+uniform float u_thick;
+uniform float u_angle;
+uniform float u_offset;
+uniform float u_blur;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  float aspect = u_res.x / u_res.y;
+  vec2 p = vec2((frag.x / u_res.x - 0.5) * aspect, frag.y / u_res.y - u_offset);
+
+  float a = radians(u_angle);
+  float qy = -sin(a) * p.x + cos(a) * p.y;
+
+  float px = u_blur / u_res.y;
+  float d = abs(qy) - u_thick * 0.5;
+  float band = 1.0 - smoothstep(-px, px, d);
+
+  float t = u_time;
+  vec3 col = vec3(0.0);
+  float wsum = 0.0;
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    vec2 c = vec2((fi - 2.0) * 0.5 + 0.22 * sin(t * 0.12 + fi * 1.7),
+                  0.14 * cos(t * 0.09 + fi * 2.3));
+    vec2 dv = vec2((p.x - c.x) * 0.6, (qy - c.y) * 1.7);
+    float w = exp(-dot(dv, dv) * 3.2);
+    col += u_cols[i] * w;
+    wsum += w;
+  }
+  col /= max(wsum, 0.001);
+
+  vec3 final = mix(u_bg, col, band);
+  final += (hash(frag) - 0.5) * 0.028;
+  gl_FragColor = vec4(final, 1.0);
+}
+`;
+
+    function shader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const U = {};
+    ['u_res', 'u_time', 'u_bg', 'u_thick', 'u_angle', 'u_offset', 'u_blur'].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+    U.cols = gl.getUniformLocation(prog, 'u_cols[0]');
+
+    function hexRgb(h) {
+        const n = parseInt(h.slice(1), 16);
+        return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
+    const PALETTES = {
+        serum: { colors: ['#0d3a5f', '#14586a', '#2f7fd0', '#57a7ff', '#a8dcff'], bg: '#041824' },
+        glow: { colors: ['#421708', '#8a2c12', '#d14d1f', '#ff6a4d', '#ffc09d'], bg: '#1c0d08' }
+    };
+    let cur = PALETTES.serum.colors.map(hexRgb);
+    let tgt = PALETTES.serum.colors.map(hexRgb);
+    let curBg = hexRgb(PALETTES.serum.bg);
+    let tgtBg = hexRgb(PALETTES.serum.bg);
+
+    window.__setRibbonFlavor = function (flavor) {
+        const p = PALETTES[flavor] || PALETTES.serum;
+        tgt = p.colors.map(hexRgb);
+        tgtBg = hexRgb(p.bg);
+    };
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(2, Math.round(canvas.clientWidth * dpr));
+        const h = Math.max(2, Math.round(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w; canvas.height = h;
+            gl.viewport(0, 0, w, h);
+        }
+    }
+
+    let visible = true;
+    new IntersectionObserver(en => { visible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+
+    const start = performance.now();
+    (function frame(now) {
+        requestAnimationFrame(frame);
+        if (!visible) return;
+        resize();
+        const k = 0.06;
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) cur[i][j] += (tgt[i][j] - cur[i][j]) * k;
+        for (let j = 0; j < 3; j++) curBg[j] += (tgtBg[j] - curBg[j]) * k;
+        gl.uniform2f(U.u_res, canvas.width, canvas.height);
+        gl.uniform1f(U.u_time, (now - start) / 1000);
+        gl.uniform3fv(U.cols, new Float32Array(cur.flat()));
+        gl.uniform3f(U.u_bg, curBg[0], curBg[1], curBg[2]);
+        gl.uniform1f(U.u_thick, 0.62);
+        gl.uniform1f(U.u_angle, -8);
+        gl.uniform1f(U.u_offset, 0.5);
+        gl.uniform1f(U.u_blur, 2);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+    })(start);
+})();
 </script>
 </body>
 </html>
