@@ -20,21 +20,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: "/boost-yourself", destination: "/boost-yourself-preview.html" },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
   async headers() {
     return [
-      {
-        source: "/boost-yourself",
-        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
-      },
       {
         source: "/boost-yourself-preview.html",
         headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
