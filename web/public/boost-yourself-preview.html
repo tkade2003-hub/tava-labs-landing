@@ -453,25 +453,29 @@ body.glow-theme #features { --panel: #170c07; }
 
 /* Emblem scan panel, after the Uiverse component Vashon supplied */
 .emblem-panel {
-    position: relative; height: 15rem; margin-top: 3rem; border-radius: 18px;
-    background: rgba(40, 40, 40, 0.35); z-index: 5;
-    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, white 0%, transparent 100%);
-    mask-image: radial-gradient(50% 50% at 50% 50%, white 0%, transparent 100%);
+    position: relative; height: 20rem; margin-top: 3rem; border-radius: 18px;
+    background: rgba(40, 40, 40, 0.35); z-index: 5; overflow: hidden;
 }
-@media (min-width: 768px) { .emblem-panel { height: 20rem; } }
+@media (min-width: 768px) { .emblem-panel { height: 26rem; } }
 .emblem-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem; overflow: hidden; }
-.emblem-row { position: relative; display: flex; flex: none; align-items: center; justify-content: center; gap: 0.5rem; }
+.emblem-row { position: relative; display: flex; flex: none; align-items: center; justify-content: center; gap: 1rem; }
+@media (min-width: 768px) { .emblem-row { gap: 2.25rem; } }
 .emblem-chip {
     border-radius: 9999px; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden;
     background: rgba(248, 248, 248, 0.01);
     box-shadow: inset 0 0 8px rgba(248, 248, 248, 0.25), 0 32px 24px -16px rgba(0, 0, 0, 0.4);
 }
 .emblem-chip img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; }
-.chip-1, .chip-5 { width: 2rem; height: 2rem; }
-.chip-2, .chip-4 { width: 3rem; height: 3rem; }
-.chip-3 { width: 4rem; height: 4rem; }
+.chip-1, .chip-5 { width: 3rem; height: 3rem; }
+.chip-2, .chip-4 { width: 4.5rem; height: 4.5rem; }
+.chip-3 { width: 6.5rem; height: 6.5rem; }
+@media (max-width: 760px) {
+    .chip-1, .chip-5 { width: 2.4rem; height: 2.4rem; }
+    .chip-2, .chip-4 { width: 3.4rem; height: 3.4rem; }
+    .chip-3 { width: 4.8rem; height: 4.8rem; }
+}
 .scan-wrap {
-    position: absolute; top: 50%; left: -4%; width: 1px; height: 10rem; z-index: 6;
+    position: absolute; top: 50%; left: -4%; width: 1px; height: 15rem; z-index: 6;
     transform: translateY(-50%); animation: scan-move 4.5s linear infinite;
 }
 .scan-line { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, #22d3ee, transparent); }
