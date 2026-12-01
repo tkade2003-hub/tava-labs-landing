@@ -41,7 +41,7 @@ export function HomeBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Intro */}
       <section className="border-t border-linestone">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="max-w-3xl">
             <h2 className="font-display text-4xl font-semibold text-forest-deep sm:text-5xl">
               {t.introTitleLead} <span className="gold-metal-text">{t.introTitleAccent}</span>
@@ -161,7 +161,7 @@ export function HomeBody({ locale = "en" }: { locale?: Locale }) {
       <AppTeaser dict={dict} locale={locale} />
 
       {/* What we leave out */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <h2 className="font-display text-4xl font-semibold text-forest-deep">
           {t.freeFromTitleLead} <span className="gold-metal-text">{t.freeFromTitleAccent}</span>
         </h2>
@@ -214,7 +214,7 @@ export function HomeBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Journal */}
       <section className="border-t border-linestone">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-4xl font-semibold text-forest-deep">

@@ -29,7 +29,7 @@ export default function Header({
   ];
   const lh = (href: string) => localizeHref(href, locale);
   return (
-    <header className="bg-forest text-[#fafaf9]">
+    <header className="bg-forest-deep text-[#fafaf9]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <Link href={lh("/")} aria-label={c.homeAria} className="shrink-0">
           <Logo className="h-7 w-auto" />

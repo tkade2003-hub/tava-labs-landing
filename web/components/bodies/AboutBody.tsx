@@ -36,7 +36,7 @@ export function AboutBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* The serum */}
       <section className="bg-linen/60">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
             <Image
               src="/assets/products/pdrn-bright-serum/view-1-mockup.jpg"
@@ -74,7 +74,7 @@ export function AboutBody({ locale = "en" }: { locale?: Locale }) {
       </section>
 
       {/* Philosophy */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <p className="tava-label">
           {t.philosophyLabel}
         </p>

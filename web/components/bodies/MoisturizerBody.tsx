@@ -84,7 +84,7 @@ export function MoisturizerBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Key ingredients */}
       <section className="border-t border-linestone">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">{t.keyIngredients.label}</p>
           <h2 className="mt-3 font-display text-4xl font-semibold text-forest-deep sm:text-5xl">
             {t.keyIngredients.titleLead}{" "}
@@ -114,7 +114,7 @@ export function MoisturizerBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* How to use */}
       <section className="bg-linen/60">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">{t.howToUse.label}</p>
           <h2 className="mt-3 font-display text-4xl font-semibold text-forest-deep">
             {t.howToUse.title}
@@ -142,7 +142,7 @@ export function MoisturizerBody({ locale = "en" }: { locale?: Locale }) {
       <PairingSection locale={locale} dict={dict} current="moisturizer" />
 
       {/* FAQ */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <p className="tava-label">{t.faqSection.label}</p>

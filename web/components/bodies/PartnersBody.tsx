@@ -79,7 +79,7 @@ export function PartnersBody({ locale = "en" }: { locale?: Locale }) {
       ))}
 
       {/* Why */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <h2 className="font-display text-4xl font-semibold text-forest-deep">
           {t.whyTitleLead} <span className="gold-metal-text">{t.whyTitleAccent}</span>
         </h2>
@@ -108,7 +108,7 @@ export function PartnersBody({ locale = "en" }: { locale?: Locale }) {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <h2 className="font-display text-4xl font-semibold text-forest-deep">
           {t.stepsTitle}
         </h2>

@@ -16,20 +16,20 @@ export const SKINCARE: CategoryConfig = {
   seoDescription:
     "Tava Labs skincare: the PDRN Brightening Serum plus the moisturizer, eye cream and firming cream on the way. Built for entrepreneurs whose face is part of the pitch.",
   eyebrow: "SKINCARE",
-  heroTitleLead: "Your next meeting",
-  heroTitleAccent: "starts with you.",
+  heroTitleLead: "Daily skincare for",
+  heroTitleAccent: "founders and business owners.",
   heroCopy:
     "Built for entrepreneurs who pitch, sell, and record on camera. One daily serum, built around PDRN, for skin that looks sharp and rested in the room and on the lens.",
   heroImage: "/assets/IMG_3365.jpeg",
   heroFinePrint:
     "Cosmetic skincare. Not intended to diagnose, treat, cure or prevent any disease.",
-  stamp: "SKINCARE FOR THE AMBITIOUS",
+  stamp: "SKINCARE FOR ENTREPRENEURS",
   primaryCta: { label: "Add to routine", href: "/glow-brightening-serum" },
   secondaryCta: { label: "See the ingredients", href: "/ingredients" },
   optionsEyebrow: "THE LINEUP",
-  optionsTitleLead: "One serum.",
-  optionsTitleAccent: "No shelf of guesswork.",
-  optionsCopy: "Start with the serum. The rest of the line is on its way.",
+  optionsTitleLead: "The lineup.",
+  optionsTitleAccent: "Two products, one routine.",
+  optionsCopy: "Start with the serum, then add the moisturizer. Buy both together and the code TOGETHER20 takes 20 percent off at checkout.",
   products: [
     {
       title: "PDRN Brightening Serum",
@@ -48,12 +48,15 @@ export const SKINCARE: CategoryConfig = {
     {
       title: "Peptide Moisturizer",
       subtitle: "1.7 fl oz (50ml)",
+      price: "$27.99",
+      unit: "one time",
       image: "/assets/products/IMG_3380.jpeg",
       imageAlt: "Tava Labs Peptide Moisturizer white tube with a pink splash",
-      badges: ["Coming soon"],
-      highlightBadge: "Coming soon",
+      badges: ["New"],
       description:
-        "A peptide moisturizer that targets wrinkles and hydrates, made for skin that has to look composed all day.",
+        "A face moisturizer with copper peptide and cranberry fruit extract. It hydrates skin and targets the look of fine lines and wrinkles.",
+      href: "/peptide-moisturizer",
+      linkLabel: "See the moisturizer",
     },
     {
       title: "Peptide Eye Cream",

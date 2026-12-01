@@ -364,8 +364,7 @@
 }
 .tava-blog .tb-article blockquote {
   margin: 1.75rem 0;
-  padding: 0.25rem 0 0.25rem 1.375rem;
-  border-left: 3px solid var(--gold);
+  padding: 0.25rem 0;
   font-family: var(--font-brand);
   font-size: 1.5rem;
   line-height: 1.45;

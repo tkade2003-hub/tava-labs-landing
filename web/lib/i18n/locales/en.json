@@ -14,7 +14,7 @@
     },
     "about": {
       "title": "About Tava Labs | Face Serum for Founders",
-      "description": "Tava Labs makes one product, the PDRN Brightening Serum, a daily face serum for founders and business owners. Read who we are and why we made it."
+      "description": "Tava Labs makes the PDRN Brightening Serum and the Peptide Moisturizer, daily skincare for founders and business owners. Read who we are and why we made them."
     },
     "ingredients": {
       "title": "PDRN Brightening Serum Ingredients | Tava Labs",
@@ -180,7 +180,7 @@
     "marqueeTagline": "One serum, morning and night",
     "marqueeSlogan": "Made for founders and business owners",
     "buildersTitle": "Made for founders and business owners",
-    "buildersTagline": "Build your business. Do not neglect yourself.",
+    "buildersTagline": "Skincare for the people building companies.",
     "buildersBody": "Founders and business owners present all day: investor pitches, sales calls, and recorded videos. A two minute serum routine, morning and night, is basic upkeep, next to a good wardrobe and a reliable laptop.",
     "pitchAlt": "Founder pitching his idea to an investor",
     "pitchTitle": "In the pitch",
@@ -188,8 +188,8 @@
     "cameraAlt": "Founder speaking in front of a camera",
     "cameraTitle": "On camera",
     "cameraBody": "The camera shows tired skin up close. A two minute routine, morning and night, helps your skin look rested before you record.",
-    "maintenanceTitle": "One serum is the whole routine.",
-    "maintenanceBody": "Apply two to four drops of PDRN Brightening Serum to clean, dry skin, morning and night, then follow with moisturizer. The whole routine takes about two minutes a day.",
+    "maintenanceTitle": "Two steps, twice a day.",
+    "maintenanceBody": "Apply two to four drops of PDRN Brightening Serum to clean, dry skin, morning and night, then follow with moisturizer. The whole routine takes about two minutes, morning and night.",
     "motionTitle": "Watch customer videos",
     "motionBody": "Founders and creators who use the PDRN Brightening Serum, recorded on video.",
     "playVideo": "Play video",
@@ -232,13 +232,13 @@
         "blurb": "No drying alcohols."
       }
     ],
-    "founderLabel": "A Message From Our Founder",
+    "founderLabel": "Why we made the serum",
     "founderQuote": "“One serum, two minutes, morning and night. That is the whole routine.”",
     "founderBody1": "The PDRN Brightening Serum is the one step the routine is built around. Two minutes, twice a day, morning and night.",
     "founderBody2": "Watch the video to hear why we made it, in our own words.",
     "founderPhilosophy": "The Tava Labs Philosophy",
     "founderVideoAria": "The Tava Labs video, why we made the PDRN Brightening Serum",
-    "shopSerum": "Shop the Serum",
+    "shopSerum": "Add to routine",
     "journalTitle": "The Tava Journal",
     "journalSub": "Articles on sleep, stress, and skin for founders.",
     "readJournal": "Read the Journal",
@@ -315,17 +315,17 @@
   "categories": {
     "skincare": {
       "eyebrow": "SKINCARE",
-      "heroTitleLead": "Your next meeting",
-      "heroTitleAccent": "starts with you.",
+      "heroTitleLead": "Daily skincare for",
+      "heroTitleAccent": "founders and business owners.",
       "heroCopy": "Built for entrepreneurs who pitch, sell, and record on camera. One daily serum, built around PDRN, for skin that looks bright and rested in the room and on camera.",
       "heroFinePrint": "Cosmetic skincare. Not intended to diagnose, treat, cure or prevent any disease.",
-      "stamp": "SKINCARE FOR FOUNDERS",
+      "stamp": "SKINCARE FOR ENTREPRENEURS",
       "primaryCta": "Add to routine",
       "secondaryCta": "See the ingredients",
       "optionsEyebrow": "THE LINEUP",
-      "optionsTitleLead": "One serum.",
-      "optionsTitleAccent": "No shelf of guesswork.",
-      "optionsCopy": "Start with the serum. The rest of the line is on its way.",
+      "optionsTitleLead": "The lineup.",
+      "optionsTitleAccent": "Two products, one routine.",
+      "optionsCopy": "Start with the serum, then add the moisturizer. Buy both together and the code TOGETHER20 takes 20 percent off at checkout.",
       "products": [
         {
           "title": "PDRN Brightening Serum",
@@ -343,9 +343,11 @@
           "subtitle": "1.7 fl oz (50ml)",
           "imageAlt": "Tava Labs Peptide Moisturizer white tube with a pink splash",
           "badges": [
-            "Coming soon"
+            "New"
           ],
-          "description": "A peptide moisturizer that targets wrinkles and hydrates, made for skin that has to look composed all day."
+          "description": "A face moisturizer with copper peptide and cranberry fruit extract. It hydrates skin and targets the look of fine lines and wrinkles. $27.99 one time.",
+          "linkLabel": "See the moisturizer",
+          "unit": "one time"
         },
         {
           "title": "Peptide Eye Cream",
@@ -788,7 +790,7 @@
     },
     "ecosystem": {
       "label": "Your plan",
-      "title": "Get complete routine support",
+      "title": "What every plan includes",
       "sub": "Along with your serum, every Tava Labs plan includes:",
       "items": [
         "A personalized skin diagnostic and regimen guide from your skin quiz",
@@ -823,7 +825,7 @@
       "serumBenefitValue": "Brightness and firmness",
       "serumHowValue": "AM and PM",
       "serumActiveValue": "PDRN + Acetyl Hexapeptide-8",
-      "selectSerum": "Select Serum",
+      "selectSerum": "Add to routine",
       "comingSoon": "Coming Soon",
       "status": "Status",
       "sizeLabel": "Size",
@@ -887,10 +889,10 @@
       "titleLead": "One simple routine,",
       "titleAccent": "twice a day",
       "sub": "Follow these steps morning and evening, and finish with moisturizer.",
-      "progressionLabel": "Clinical Progression",
-      "progressionTitle": "Visible Results Timeline",
-      "progressionBody": "Brighter, more hydrated skin in 7 to 14 days; improved skin elasticity and barrier firmness by week 4 to 6.",
-      "timelineAlt": "Example results timeline, weeks 1 to 4 and beyond",
+      "progressionLabel": "Research",
+      "progressionTitle": "Measured at week 16",
+      "progressionBody": "The 16 week participant program measured skin at the start and again at week 16. The research page carries the full numbers, in plain form.",
+      "timelineAlt": "The 16 week program, measured at the start and at week 16",
       "steps": [
         {
           "title": "Cleanse, with a gentle wash",
@@ -1080,9 +1082,9 @@
     "label": "About Us",
     "titleLead": "A daily face serum",
     "titleAccent": "for founders.",
-    "tagline": "Build your business. Do not neglect yourself.",
+    "tagline": "We make daily skincare for founders and business owners.",
     "p1": "Tava Labs is a skincare brand for people building businesses. Your appearance is part of your professional presence, on camera, in pitch meetings, and at work every day.",
-    "p2": "We make one thing, and we make it well. A daily serum that keeps your skin looking hydrated and rested, with no complicated routine.",
+    "p2": "We make two products and we make them well. A daily serum that keeps your skin looking hydrated and rested, and a moisturizer that finishes the routine, with no complicated steps.",
     "p3": "Tava Labs was founded for founders and business owners. One step, morning and night, before the meetings, the pitches, and the camera work.",
     "p4": "Skincare, treated as basic upkeep. The same consistency you bring to your business, applied to your own routine.",
     "serumLabel": "The Serum",
@@ -1118,8 +1120,8 @@
   },
   "contact": {
     "label": "Contact Us",
-    "title": "We would love to hear from you.",
-    "sub": "Email us and we will get back to you. Choose the topic that fits, or write to us directly.",
+    "title": "Contact Tava Labs.",
+    "sub": "Orders and product help go to support@tavalabs.app. General contact, partnerships, and press go to talia@tavalabs.app. Or choose a topic below.",
     "emailLabel": "Email:",
     "phoneLabel": "Phone:",
     "topics": {
@@ -1153,7 +1155,7 @@
     "label": "FAQs",
     "titleLead": "Frequently Asked",
     "titleAccent": "Questions",
-    "sub": "Answers about the serum, ordering, shipping, and your personal plan.",
+    "sub": "Answers about the serum, the moisturizer, ordering, shipping, and the skin quiz.",
     "items": [
       {
         "q": "What is the PDRN Brightening Serum?",
@@ -1295,7 +1297,7 @@
     ],
     "fullTitle": "Full Ingredients",
     "howTitle": "How to Use",
-    "howBody": "Apply 2 to 4 pumps to clean, dry skin, morning and night. Follow with moisturizer. Start once a day if you are new to active skincare.",
+    "howBody": "Apply 2 to 4 drops to clean, dry skin, morning and night. Follow with moisturizer. Start once a day if you are new to active skincare.",
     "warningTitle": "Warning",
     "warningBody": "For external use only. Avoid direct contact with eyes. If irritation occurs, discontinue use. Keep out of reach of children."
   },
@@ -1311,7 +1313,7 @@
       {
         "alt": "Startup founders at an accelerator session",
         "title": "For Accelerators",
-        "body": "Your founders are pitching, demoing, and filming content from day one. Give them a month of daily skincare that takes two minutes a day during the program.",
+        "body": "Your founders are pitching, demoing, and filming content from day one. Give them a month of daily skincare that takes two minutes, morning and night, during the program.",
         "how": "How it works: we ship each founder in your cohort one free bottle, with a personal plan from the skin quiz. You introduce us once; we handle everything else."
       },
       {
@@ -1802,7 +1804,7 @@
     "shop": {
       "eyebrow": "PDRN Brightening Serum",
       "title": "Shop Tava Labs",
-      "body": "1 fl oz (30 ml). Reduce fine lines, hydrate deeply, restore radiance, and strengthen skin. 2 to 4 pumps, morning and night.",
+      "body": "1 fl oz (30 ml). Reduce fine lines, hydrate deeply, restore radiance, and strengthen skin. 2 to 4 drops, morning and night.",
       "subscribeLine": "Subscribe, $39 per month.",
       "subscribeRest": " A fresh bottle every month, automatically.",
       "oneTimeLine": "One time, $49.",

@@ -117,7 +117,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Innovation */}
       <section className="border-t border-linestone">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">
             {t.innovation.label}
           </p>
@@ -166,7 +166,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Ecosystem */}
       <section className="bg-linen/60">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">
             {t.ecosystem.label}
           </p>
@@ -203,7 +203,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
       <PairingSection locale={locale} dict={dict} current="serum" />
 
       {/* Clinical efficacy */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <p className="tava-label">
           {t.clinical.label}
         </p>
@@ -233,7 +233,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Formulary */}
       <section id="formulation" className="border-t border-linestone">
-        <div className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">
             {t.formulary.label}
           </p>
@@ -345,7 +345,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
 
       {/* Regimen protocol */}
       <section className="bg-linen/60">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <p className="tava-label">
             {t.protocol.label}
           </p>
@@ -400,7 +400,7 @@ export function ProductBody({ locale = "en" }: { locale?: Locale }) {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <p className="tava-label">
