@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/boost-yourself", destination: "/boost-yourself-preview.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
     { source: "/index.html", destination: "/", permanent: true },
