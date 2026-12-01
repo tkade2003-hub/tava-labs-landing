@@ -1547,7 +1547,7 @@ const globeCanvas = document.getElementById('globe-canvas');
 if (globeCanvas) {
     const startGlobe = async () => {
         try {
-            const { default: createGlobe } = await import('https://cdn.jsdelivr.net/npm/cobe@0.6.3/dist/index.esm.js');
+            const { default: createGlobe } = await import('https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm');
             let phi = 0;
             createGlobe(globeCanvas, {
                 devicePixelRatio: 2,
@@ -1576,9 +1576,7 @@ if (globeCanvas) {
             });
         } catch (e) { /* globe is decoration; the card copy still reads */ }
     };
-    new IntersectionObserver((en, obs) => {
-        if (en[0].isIntersecting) { startGlobe(); obs.disconnect(); }
-    }, { threshold: 0.05 }).observe(globeCanvas);
+    startGlobe();
 }
 </script>
 </body>
