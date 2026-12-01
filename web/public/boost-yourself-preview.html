@@ -492,14 +492,14 @@ body.glow-theme #features { --panel: #170c07; }
 .cscroll-header { max-width: 64rem; margin: 0 auto; text-align: center; will-change: transform; }
 .cscroll-title { font-family: 'Melosta', 'Outfit', sans-serif; font-weight: 400; font-size: 2.25rem; line-height: 1.1; color: #fff; }
 .cscroll-title-big { display: inline-block; font-size: 2.25rem; margin-top: 0.25rem; line-height: 1; }
-.cscroll-card { max-width: 64rem; margin: -3rem auto 0; height: 30rem; width: 100%; border: 4px solid #6C6C6C; padding: 0.5rem; background: #222222; border-radius: 30px; box-shadow: 0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003; will-change: transform; }
+.cscroll-card { margin: -3rem auto 0; width: min(405px, 90vw); aspect-ratio: 9 / 16; border: 4px solid #6C6C6C; padding: 0.5rem; background: #222222; border-radius: 30px; box-shadow: 0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003; will-change: transform; }
 .cscroll-screen { height: 100%; width: 100%; overflow: hidden; border-radius: 1rem; background: #18181b; }
-.cscroll-screen video { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 1rem; }
+.cscroll-screen video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1rem; }
 @media (min-width: 768px) {
     .cscroll { height: 80rem; padding: 5rem; }
     .cscroll-inner { padding: 10rem 0; }
     .cscroll-title-big { font-size: 6rem; }
-    .cscroll-card { height: 40rem; padding: 1.5rem; }
+    .cscroll-card { padding: 1.5rem; }
     .cscroll-screen { padding: 1rem; }
 }
 </style>
