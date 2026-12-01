@@ -1540,44 +1540,125 @@ if (canvas && canvas.tagName === 'CANVAS' && typeof VESSEL !== 'undefined') {
     })(performance.now());
 }
 </script>
-<script type="module">
-// Features globe, from the cobe component Vashon supplied. Starts when
-// the card scrolls into view so it costs nothing above the fold.
-const globeCanvas = document.getElementById('globe-canvas');
-if (globeCanvas) {
-    const startGlobe = async () => {
-        try {
-            const { default: createGlobe } = await import('https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm');
-            let phi = 1.6;
-            createGlobe(globeCanvas, {
-                devicePixelRatio: 2,
-                width: 600 * 2,
-                height: 600 * 2,
-                phi: 1.6,
-                theta: 0.25,
-                dark: 1,
-                diffuse: 1.2,
-                mapSamples: 16000,
-                mapBrightness: 6,
-                baseColor: [0.34, 0.39, 0.45],
-                markerColor: [0.34, 0.65, 1],
-                glowColor: [0.55, 0.75, 1],
-                markers: [
-                    { location: [39.7392, -104.9903], size: 0.12 },
-                    { location: [40.7128, -74.006], size: 0.06 },
-                    { location: [37.7595, -122.4367], size: 0.05 },
-                    { location: [41.8781, -87.6298], size: 0.05 },
-                    { location: [30.2672, -97.7431], size: 0.05 }
-                ],
-                onRender: (state) => {
-                    state.phi = phi;
-                    phi += 0.01;
-                }
-            });
-        } catch (e) { /* globe is decoration; the card copy still reads */ }
+<script>
+// Features globe, drawn in house on a plain canvas. The dotted land
+// was sampled from a public domain earth height map, so every dot is
+// real coastline data. It rotates slowly and marks the cities Tava
+// ships to most.
+(function () {
+    const canvas = document.getElementById('globe-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const COLS = 160, ROWS = 80;
+    const bin = atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/9//+AAAAAAAAAAAAAAAAAAAAA/////8AB4AAAAAwAAAAAAAAAAAB/P///gADAAAAAAAAAAAAAAAAAAB4D//+AAAAAHAAQ8AAAAAAAAAAAHwB//4AAAAAgAAAAAAAAAAAAA4AF4D//AAAAAAAAP/DwAAAAf/x8AAh4H/4AAH/AAAB//z/AP/A////w4Bw/4GAA8wAOAH//P/v/wD////wAOB8A8APhAIgAf/4///8AH//9/gDADgAAD4AAGAA//+//3gAfP//+AOQAAAAPgADYAD////5AAAAD//8A/AAAAYAAwFgAP///AMAAAAH//wD+AAAAgAHgHAH///4BwAAAAP//4P+AAAAAAGZ/w////wGAAAAAf//x/gAAAA/+IB3/////gAAAAAAf///4gAAAD/8AGf////sAAAAAAB////AAAAA/zAAB////swAAAAAAH///4AAAA/18HgD///98QAAAAAAf///AAAAD4bz/A////3AAAAAAAB//3wAAAAPAU/8T///8IIAAAAAAD//eAAAAAZwD//////gxgAAAAAAP/5wAAAAB/gA7////+AcAAAAAAAP+AAAAAAPzAHv////wCAAAAAAAAv4AAAAAB/+A/P/P//YAAAAAAAABfAAAAAAH/+H+fzP//wAAAAAAAAA8AAAAAA///78POH/+AAAAAAAAADwAAAAAH///3xA/n/0AAAAAAAAAHgAAAAAf///fEB8fgAAAAAAIAAAfAGAAAA///+/gPw+AAAAAAAAAAAfAAAAAB///98A8B8GAAAAAAAAAAPAAAAAH///3gBgGYAAAAAAAAAAAEAAAAA////gAGABgAAAAAAAAAAAMeAAAD////4AIAAAAAAAAAAAAAAXgAAAH////AAAAAEAAAAAAAAAAAO8AAAAD//4AAAEEAAAAAAAAAAABz8AAAAP//AAABAwAAAAAAAAAAAPt4AAAA//wAAACDAAAAAAAAAAAAwBAAAAB//AAAAMJhAAAAAAAAAADAAAAAAH/8AAAAQEDgAAAAAAAAAMAf4AAAP/gAAAAAAHwAAAAAAAAA+D/wAAA/+AAAAAQADAAAAAAAAAB9//AAAD/8AAAAAAAGAAAAAAAAAHz/4AAAP/wAAAAAAAAAAAAAAAAAPP/gAAB//GAAAAAAAAAAAAAAAAAf38AAAH/4wAAAAB8IAAAAAAAAAA/fwAAAf+DAAAAAH9gAAAAAAAAAB7/AAAA/4MAAAAD//AAAAAAAAAAPH4AAAD/BgAAAAf+eAAAAAAAAAA8eAAAAP8AAAAAB/w8AAAAAAAAADxwAAAAfwAAAAAH/DwAAAAAAAAAPGAAAAA/AAAAAAfgDAAAAAAAAAA8AAAAAD4AAAAAA4EcAAAAAAAAADwAAAAAAAAAAAAAABgAAAAAAAAAPAAAAAAAAAAAAAAAeAAAAAAAAAB4AAAAAAAAAAAAAAAAAIAAAAAAAHgAAAAAAAAAAAAAADADAAAAAAAAeAAAAAAAAAAAAAAAAA4AAAAAAABwAAAAAAAAAAAAAAAADAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAA4AB/+P/AAAAAAAAAACwAAAAAAA//j/////8AAAAAAAAAPgAAA7////8///////wAAAAAB//+AAAf/////////////AAAP/////wAA//////////////gAA//////AAQ//////////////+gAA/////8ADj//////////////wAAD//////j////////////////4P8H/////////////////////////////////////////////////////////////////////////////w==');
+    const isLand = (c, r) => {
+        const i = r * COLS + c;
+        return (bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
     };
-    startGlobe();
-}
+    // Seeded random so the dot pattern is the same on every load.
+    let seed = 1234567;
+    const rnd = () => {
+        seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+        return seed / 0x7fffffff;
+    };
+    const pts = [];
+    for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+            if (!isLand(c, r)) continue;
+            for (let k = 0; k < 3; k++) {
+                const lon = ((c + rnd()) / COLS) * Math.PI * 2 - Math.PI;
+                const lat = Math.PI / 2 - ((r + rnd()) / ROWS) * Math.PI;
+                const cl = Math.cos(lat);
+                pts.push([cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)]);
+            }
+        }
+    }
+    const cities = [
+        [39.7392, -104.9903], [40.7128, -74.006], [37.7595, -122.4367],
+        [41.8781, -87.6298], [30.2672, -97.7431]
+    ].map(([la, lo]) => {
+        const lat = la * Math.PI / 180, lon = lo * Math.PI / 180;
+        const cl = Math.cos(lat);
+        return [cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)];
+    });
+    let W = 0, H = 0;
+    function size() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = canvas.clientWidth * dpr;
+        H = canvas.clientHeight * dpr;
+        if (W && (canvas.width !== W || canvas.height !== H)) {
+            canvas.width = W;
+            canvas.height = H;
+        }
+    }
+    size();
+    window.addEventListener('resize', size);
+    let phi = 1.83;
+    let running = true;
+    new IntersectionObserver((en) => { running = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+    const TILT = 0.3, CT = Math.cos(TILT), ST = Math.sin(TILT);
+    function frame(now) {
+        requestAnimationFrame(frame);
+        if (!running || document.hidden || !W) return;
+        phi += 0.0035;
+        const cp = Math.cos(phi), sp = Math.sin(phi);
+        const cx = W / 2, cy = H / 2, R = W * 0.47;
+        ctx.clearRect(0, 0, W, H);
+        // Sphere body and rim
+        const g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R);
+        g.addColorStop(0, '#1b2a38');
+        g.addColorStop(0.75, '#0a141d');
+        g.addColorStop(1, '#04070a');
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R - 1, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(140, 195, 245, 0.55)';
+        ctx.lineWidth = Math.max(1, W * 0.0022);
+        ctx.stroke();
+        // Land dots, drawn back to front in three depth bands
+        const bands = [[0, 0.34, 'rgba(120, 165, 200, 0.35)'], [0.34, 0.67, 'rgba(150, 195, 230, 0.62)'], [0.67, 1.01, 'rgba(185, 220, 248, 0.95)']];
+        for (const [z0, z1, style] of bands) {
+            ctx.fillStyle = style;
+            for (let i = 0; i < pts.length; i++) {
+                const p = pts[i];
+                const x = p[0] * cp + p[2] * sp;
+                const z = -p[0] * sp + p[2] * cp;
+                const y = p[1] * CT - z * ST;
+                const zz = p[1] * ST + z * CT;
+                if (zz <= z0 || zz > z1) continue;
+                const s2 = (0.9 + zz * 1.5) * (W / 460);
+                ctx.fillRect(cx + x * R - s2 / 2, cy - y * R - s2 / 2, s2, s2);
+            }
+        }
+        // City markers
+        for (let i = 0; i < cities.length; i++) {
+            const p = cities[i];
+            const x = p[0] * cp + p[2] * sp;
+            const z = -p[0] * sp + p[2] * cp;
+            const y = p[1] * CT - z * ST;
+            const zz = p[1] * ST + z * CT;
+            if (zz <= 0.25) continue;
+            const mx = cx + x * R, my = cy - y * R;
+            const pulse = i === 0 ? 1 + 0.25 * Math.sin(now * 0.004) : 1;
+            ctx.save();
+            ctx.shadowBlur = 10 * (W / 460);
+            ctx.shadowColor = '#57a7ff';
+            ctx.fillStyle = '#7cc0ff';
+            ctx.beginPath();
+            ctx.arc(mx, my, 2.7 * (W / 460) * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#eaf6ff';
+            ctx.beginPath();
+            ctx.arc(mx, my, 1.1 * (W / 460), 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
