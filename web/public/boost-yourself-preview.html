@@ -33,9 +33,9 @@
 
 
     /* Dynamic Background Variables: Serum theme (Ocean Mineral) */
-    --bg-inner: #14586a;
-    --bg-mid: #0a2e3c;
-    --bg-outer: #0a2027;
+    --bg-inner: #0e2c4f;
+    --bg-mid: #060b11;
+    --bg-outer: #04070a;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,9 +50,9 @@ body {
 }
 
 body.glow-theme {
-    --bg-inner: #a34a28;
-    --bg-mid: #4e2410;
-    --bg-outer: #140a06;
+    --bg-inner: #5a2c12;
+    --bg-mid: #150a05;
+    --bg-outer: #080403;
 }
 
 #bubbles-container {
@@ -383,7 +383,7 @@ body { overflow-x: hidden; overflow-y: auto; min-height: 100vh; }
 .ribbon-section {
     position: relative; height: 460px; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
-    text-align: center; background: #041824;
+    text-align: center; background: #04070a;
 }
 #ribbon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ribbon-content { position: relative; z-index: 10; padding: 0 1.5rem; pointer-events: none; }
@@ -400,7 +400,7 @@ body { overflow-x: hidden; overflow-y: auto; min-height: 100vh; }
 @media (max-width: 760px) { .ribbon-section { height: 380px; } }
 
 /* Features bento, after the Aceternity features section Vashon supplied */
-#features { --panel: #08131b; }
+#features { --panel: #0b1118; }
 body.glow-theme #features { --panel: #170c07; }
 .features-grid {
     display: grid; grid-template-columns: 1fr; margin-top: 3rem;
@@ -955,8 +955,8 @@ async function switchFlavor(flavor) {
 
     // 1. Background animation
     const targetColors = flavor === 'glow' ?
-        { inner: '#a34a28', mid: '#4e2410', outer: '#140a06' } :
-        { inner: '#14586a', mid: '#0a2e3c', outer: '#0a2027' };
+        { inner: '#5a2c12', mid: '#150a05', outer: '#080403' } :
+        { inner: '#0e2c4f', mid: '#060b11', outer: '#04070a' };
 
     gsap.to(body, {
         '--bg-inner': targetColors.inner,
@@ -2110,7 +2110,89 @@ body.glow-theme .ing-visual-serum { display: none; }
     .ing-on .ing-visual { width: min(36vw, 500px); }
     .ing-on .ing-copy { margin: 0; }
 }
+
+/* App card language, directed by Vashon on 2026-12-08: this page
+   follows the app design, the cards style in particular, without
+   copying the app itself. The ground is the app near black (set in
+   the theme variables above), and every card on the page takes the
+   app card treatment: radius 26, the app panel fill, a white 10
+   percent border, and a slow silk wash in the selected product
+   tint drifting across the fill, the way the app cards run the
+   silk animation behind the product. The wash follows the product
+   because it is built from the page accent variables, which the
+   product switch already retints. Copy, prices, switching, the
+   ribbon shader, and the film are unchanged. */
+@keyframes silkDrift {
+    from { background-position: 0% 0%, 100% 100%; }
+    to { background-position: 32% 22%, 68% 78%; }
+}
+.silk-wash {
+    background-color: rgb(11, 17, 24);
+    background-image:
+        radial-gradient(130% 105% at 12% 0%, var(--lab-accent-soft), transparent 55%),
+        radial-gradient(110% 120% at 92% 100%, var(--lab-accent-faint), transparent 52%);
+    background-size: 170% 170%, 170% 170%;
+    animation: silkDrift 16s ease-in-out infinite alternate;
+}
+.hero-center { background: radial-gradient(circle at center, var(--lab-accent-faint) 0%, transparent 70%); }
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 26px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.card.active { border-color: rgba(255, 255, 255, 0.9); }
+.ing-visual {
+    background-color: rgb(11, 17, 24);
+    background-image:
+        radial-gradient(130% 105% at 12% 0%, var(--lab-accent-soft), transparent 55%),
+        radial-gradient(110% 120% at 92% 100%, var(--lab-accent-faint), transparent 52%);
+    background-size: 170% 170%, 170% 170%;
+    animation: silkDrift 16s ease-in-out infinite alternate;
+    border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 28px;
+    padding: 1.1rem;
+}
+.step {
+    background-color: rgb(11, 17, 24);
+    background-image:
+        radial-gradient(130% 105% at 12% 0%, var(--lab-accent-faint), transparent 55%),
+        radial-gradient(110% 120% at 92% 100%, var(--lab-accent-faint), transparent 52%);
+    background-size: 170% 170%, 170% 170%;
+    animation: silkDrift 18s ease-in-out infinite alternate;
+    border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 26px;
+    padding: 1.4rem 1.6rem; margin-top: 1rem;
+}
+.steps::before { display: none; }
+.step-num {
+    border-radius: 16px; color: #ffffff;
+    background: linear-gradient(150deg, var(--lab-accent-soft), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: none;
+}
+.stat {
+    background-color: rgb(11, 17, 24);
+    background-image:
+        radial-gradient(130% 105% at 12% 0%, var(--lab-accent-faint), transparent 55%),
+        radial-gradient(110% 120% at 92% 100%, var(--lab-accent-faint), transparent 52%);
+    background-size: 170% 170%, 170% 170%;
+    animation: silkDrift 18s ease-in-out infinite alternate;
+    border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 26px;
+}
+.spot-card {
+    background-color: rgb(11, 17, 24);
+    border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 26px;
+}
+.features-grid { border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 26px; }
+.feature-card {
+    background-image:
+        radial-gradient(130% 105% at 12% 0%, var(--lab-accent-faint), transparent 55%),
+        radial-gradient(110% 120% at 92% 100%, var(--lab-accent-faint), transparent 52%);
+    background-size: 170% 170%, 170% 170%;
+    animation: silkDrift 20s ease-in-out infinite alternate;
+}
+.sk1-card { border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 20px; }
+@media (prefers-reduced-motion: reduce) {
+    .ing-visual, .step, .stat, .feature-card { animation: none; }
+}
 </style>
+
 <script>
 // Inside the vessel: scrolling steps through the four compounds. Each one
 // sits in full view at the center of its stretch of scroll, swings through
