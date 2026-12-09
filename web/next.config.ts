@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/", destination: "/boost-yourself-preview.html" },
         { source: "/boost-yourself", destination: "/boost-yourself-preview.html" },
       ],
       afterFiles: [],
@@ -31,6 +32,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
       {
         source: "/boost-yourself",
         headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
