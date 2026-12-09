@@ -391,9 +391,8 @@ const state={serum:{x:0,y:0,s:0},moist:{x:0,y:0,s:0},vial:{x:0,y:0,s:0},dna:{x:0
 let asp=1;
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=asp=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-let activeKey=null,dragRot=0,dragTarget=0,dragging=false,lastPX=0,lastPY=0,lastScrollT=0;
+let activeKey=null,dragRot=0,dragTarget=0,dragging=false,lastPX=0,lastPY=0,stableIdx=-1,stableSince=0;
 const dragState={mode:'idle',sx:0,sy:0};
-addEventListener('scroll',()=>{lastScrollT=performance.now()},{passive:true});
 addEventListener('pointerdown',e=>{dragState.mode='pending';dragState.sx=e.clientX;dragState.sy=e.clientY;lastPX=e.clientX;lastPY=e.clientY});
 addEventListener('pointermove',e=>{
   if(dragState.mode==='idle'||dragState.mode==='scroll')return;
@@ -412,15 +411,11 @@ function frame(){
   const yy=scrollY+innerHeight*0.5;let i=0;
   secs.forEach((s,k)=>{if(s.offsetTop<=yy)i=k});
   const p=PS[i]||[null],mob=asp<0.85;
+  if(i!==stableIdx){stableIdx=i;stableSince=performance.now()}
   const cyc=['serum','moist','dna'][Math.floor(performance.now()/3600)%3];
   const wantKey=p[0]==='cycle'?cyc:p[0];
   dragRot+=(dragTarget-dragRot)*0.12;
-  const settled=performance.now()-lastScrollT>180;
-  if(activeKey&&activeKey!==wantKey&&settled){
-    const c=state[activeKey],g=groups[activeKey];
-    if(!g){activeKey=null}
-    else{c.s+=(0-c.s)*0.3;if(c.s<0.02){c.s=0;g.visible=false;activeKey=null}else{g.scale.setScalar(Math.max(0.001,c.s))}}
-  }
+  const settled=performance.now()-stableSince>350;
   if(!activeKey&&wantKey&&settled&&groups[wantKey]){
     activeKey=wantKey;const c=state[activeKey];
     c.x=mob?p[4]:p[1];c.y=mob?p[5]:p[2];c.s=0;
@@ -429,9 +424,11 @@ function frame(){
     const g=groups[k];if(!g)continue;
     if(k!==activeKey){g.visible=false;continue}
     const c=state[k];
-    const tx=mob?p[4]:p[1],ty=mob?p[5]:p[2];
-    let ts=mob?p[6]:p[3];if(dragging)ts*=1.03;
-    c.x+=(tx-c.x)*0.07;c.y+=(ty-c.y)*0.07;c.s+=(ts-c.s)*0.09;
+    const outgoing=wantKey!==k;
+    const tx=p[0]?(mob?p[4]:p[1]):c.x,ty=p[0]?(mob?p[5]:p[2]):c.y;
+    let ts=outgoing?0:(mob?p[6]:p[3]);if(dragging&&!outgoing)ts*=1.03;
+    c.x+=(tx-c.x)*0.07;c.y+=(ty-c.y)*0.07;c.s+=(ts-c.s)*(outgoing?0.4:0.16);
+    if(outgoing&&c.s<0.02){c.s=0;g.visible=false;activeKey=null;continue}
     g.visible=c.s>0.01;
     g.scale.setScalar(Math.max(0.001,c.s));
     g.position.set(c.x,c.y,0);
