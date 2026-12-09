@@ -16,7 +16,8 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 "Outfit",system-ui,sans-
 @keyframes fl{to{transform:translate(6vw,5vh) scale(1.15)}}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
 h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:.92}
-h1{font-size:clamp(64px,12.5vw,210px);text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.72));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s}
+h1{font-size:clamp(76px,15.5vw,260px);text-transform:uppercase;white-space:nowrap;background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.98) 50%,transparent 58%),linear-gradient(180deg,#fff 25%,#aeb8c0);background-size:250% 100%,100% 100%;background-position:130% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s;animation:shine 5.5s ease-in-out infinite}
+@keyframes shine{0%{background-position:130% 0,0 0}45%,100%{background-position:-40% 0,0 0}}
 h2{font-size:clamp(38px,5.4vw,76px);margin-bottom:16px}
 a{color:inherit;text-decoration:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(12px);background:rgba(4,7,10,.55);border-bottom:1px solid var(--ln)}
@@ -32,7 +33,7 @@ section{position:relative;min-height:100vh;padding:15vh 5vw;display:flex;flex-di
 .panel{background:var(--pn);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:28px;padding:32px}
 .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--ln);border-radius:99px;margin-bottom:16px;background:var(--pn)}
 .mut{color:var(--mut)}
-#hero{align-items:center;text-align:center;justify-content:flex-start;padding-top:16vh;overflow:hidden}
+#hero{align-items:center;text-align:center;justify-content:flex-start;padding-top:12.5vh;overflow:hidden}
 #hero .fallback{height:min(46vh,430px);margin-top:2vh;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));transition:opacity .8s}
 body.glb-on #hero .fallback{opacity:0}
 .hb{position:absolute;left:5vw;right:5vw;bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:2;text-align:left}
@@ -88,12 +89,12 @@ footer{position:relative;z-index:2;padding:60px 5vw 34px;border-top:1px solid va
   nav .links a:not(.btn){display:none}
   .hint{display:none}
   .hb{flex-direction:column;align-items:flex-start}
-  #hero h1{font-size:16.5vw;white-space:normal}
+  #hero h1{font-size:19.5vw;white-space:normal}
   #hero .fallback{height:30vh}
   section.s{justify-content:flex-end;padding-bottom:9vh}
   .L,.R{align-items:flex-start}
 }
-@media(prefers-reduced-motion:reduce){.bg i{animation:none}.rv,.wm span{transition:none}}
+@media(prefers-reduced-motion:reduce){.bg i{animation:none}.rv,.wm span{transition:none}#hero h1{animation:none}}
 </style>
 </head>
 <body>
@@ -261,5 +262,3 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
-
-<!-- redeploy trigger 2026-12-08 b -->
