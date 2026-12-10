@@ -406,7 +406,7 @@ const state={serum:{x:0,y:0,s:0},moist:{x:0,y:0,s:0},vial:{x:0,y:0,s:0},dna:{x:0
 let asp=1;
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=asp=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-let activeKey=null,dragRot=0,dragTarget=0,dragging=false,lastPX=0,lastPY=0,stableIdx=-1,stableSince=0;
+let activeKey=null,dragRot=0,dragTarget=0,dragPullX=0,pullTarget=0,dragging=false,lastPX=0,lastPY=0,stableIdx=-1,stableSince=0;
 const dragState={mode:'idle',sx:0,sy:0};
 addEventListener('pointerdown',e=>{dragState.mode='pending';dragState.sx=e.clientX;dragState.sy=e.clientY;lastPX=e.clientX;lastPY=e.clientY});
 addEventListener('pointermove',e=>{
@@ -418,9 +418,9 @@ addEventListener('pointermove',e=>{
     else if(Math.abs(tx)>14&&Math.abs(tx)>Math.abs(ty)){dragState.mode='drag';dragging=true}
     return;
   }
-  if(Math.abs(dx)>Math.abs(dy))dragTarget=Math.max(-1.2,Math.min(1.2,dragTarget+dx*0.006));
+  if(Math.abs(dx)>Math.abs(dy)){const bend=Math.tanh((e.clientX-dragState.sx)/170);dragTarget=bend*0.38;pullTarget=bend*0.09}
 });
-const dragEnd=()=>{dragState.mode='idle';dragging=false;dragTarget=0};
+const dragEnd=()=>{dragState.mode='idle';dragging=false;dragTarget=0;pullTarget=0};
 addEventListener('pointerup',dragEnd);addEventListener('pointercancel',dragEnd);
 function frame(){
   const yy=scrollY+innerHeight*0.5;let i=0;
@@ -429,7 +429,7 @@ function frame(){
   if(i!==stableIdx){stableIdx=i;stableSince=performance.now()}
   const cyc=['serum','moist','dna'][Math.floor(performance.now()/3600)%3];
   const wantKey=p[0]==='cycle'?cyc:p[0];
-  dragRot+=(dragTarget-dragRot)*0.12;
+  dragRot+=(dragTarget-dragRot)*0.12;dragPullX+=(pullTarget-dragPullX)*0.12;
   const settled=performance.now()-stableSince>350;
   if(!activeKey&&wantKey&&settled&&groups[wantKey]){
     activeKey=wantKey;const c=state[activeKey];
@@ -441,12 +441,12 @@ function frame(){
     const c=state[k];
     const outgoing=wantKey!==k;
     const tx=p[0]?(mob?p[4]:p[1]):c.x,ty=p[0]?(mob?p[5]:p[2]):c.y;
-    let ts=outgoing?0:(mob?p[6]:p[3]);if(dragging&&!outgoing)ts*=1.03;
+    let ts=outgoing?0:(mob?p[6]:p[3]);if(dragging&&!outgoing)ts*=1.015;
     c.x+=(tx-c.x)*0.07;c.y+=(ty-c.y)*0.07;c.s+=(ts-c.s)*(outgoing?0.4:0.16);
     if(outgoing&&c.s<0.02){c.s=0;g.visible=false;activeKey=null;continue}
     g.visible=c.s>0.01;
     g.scale.setScalar(Math.max(0.001,c.s));
-    g.position.set(c.x,c.y,0);
+    g.position.set(c.x+dragPullX,c.y,0);
     g.rotation.set(0,(k==='vial'?-0.38:0)+dragRot,0);
   }
   renderer.render(scene,cam);
@@ -464,9 +464,9 @@ window.__initVialCv=()=>{
   const q1=new THREE.PointLight(0xffffff,60,0,1.6);q1.position.set(3,3,6);sc2.add(q1);
   const q2=new THREE.PointLight(0xffd0a0,30,0,1.6);q2.position.set(-5,-2,3);sc2.add(q2);
   const cl=src.clone(true);cl.rotation.y=-0.38;sc2.add(cl);
-  let off=0,toff=0,dr=false,lx=0;
-  cv.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX});
-  cv.addEventListener('pointermove',e=>{if(!dr)return;toff=Math.max(-1.2,Math.min(1.2,toff+(e.clientX-lx)*0.008));lx=e.clientX});
+  let off=0,toff=0,dr=false,sx=0;
+  cv.addEventListener('pointerdown',e=>{dr=true;sx=e.clientX});
+  cv.addEventListener('pointermove',e=>{if(!dr)return;toff=Math.tanh((e.clientX-sx)/170)*0.38});
   const cend=()=>{dr=false;toff=0};cv.addEventListener('pointerup',cend);cv.addEventListener('pointercancel',cend);
   const loop=()=>{if(!document.querySelector('#pview.open'))return;off+=(toff-off)*0.15;cl.rotation.y=-0.38+off;r2.render(sc2,cam2);requestAnimationFrame(loop)};loop();
 };
