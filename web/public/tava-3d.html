@@ -77,25 +77,6 @@ button{font-family:inherit;cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ringspin{position:absolute;inset:0;transform-origin:50% 44%}
 
-/* ---------- preloader ---------- */
-#loader{
-  position:fixed;inset:0;z-index:60;background:var(--abyss);color:var(--foam);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-}
-#loader .wordmark{font-size:44px;color:#fff;font-weight:700;letter-spacing:-0.02em;font-family:"Kanit",sans-serif}
-#loader .wordmark b{color:var(--coral);font-weight:700}
-#dropWrap{position:relative;width:74px;height:104px}
-#dropFill{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(180deg,#7FB6C4,var(--acc));transition:height 0.3s var(--ease);border-radius:0 0 40px 40px}
-#dropSvg{position:absolute;inset:0}
-#loadPct{font-size:56px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
-#loadMsg{font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--foam);opacity:0.75}
-.burstbit{
-  position:fixed;width:12px;height:16px;z-index:61;pointer-events:none;
-  background:var(--acc);
-  border-radius:60% 60% 60% 60% / 80% 80% 40% 40%;
-  transform:rotate(45deg);
-}
-
 /* ---------- header ---------- */
 header{
   position:fixed;top:0;left:0;right:0;z-index:60;background:var(--abyss);color:var(--paper);
@@ -341,18 +322,7 @@ footer .cols h4{color:#fff;font-size:14px;letter-spacing:0.1em;text-transform:up
 
 <div id="gl" aria-hidden="true"></div>
 
-<div id="loader" role="status" aria-label="Loading">
-  <div id="dropWrap" aria-hidden="true">
-    <svg id="dropSvg" viewBox="0 0 74 104" fill="none">
-      <defs><clipPath id="dropClip"><path d="M37 4 C37 4 8 44 8 66 A29 29 0 0 0 66 66 C66 44 37 4 37 4 Z"/></clipPath></defs>
-      <path d="M37 4 C37 4 8 44 8 66 A29 29 0 0 0 66 66 C66 44 37 4 37 4 Z" stroke="#CDE6E6" stroke-width="2"/>
-    </svg>
-    <div style="position:absolute;inset:0;clip-path:url(#dropClip)"><div id="dropFill"></div></div>
-  </div>
-  <div id="loadPct">0%</div>
-  <div class="wordmark">tava<b>.</b></div>
-  <div id="loadMsg">Pouring the serum</div>
-</div>
+
 
 <header>
   <a class="wm" href="#hero">tava<b>.</b></a>
@@ -586,26 +556,10 @@ const PRODUCTS = [
 ];
 const money = n => (n % 1 ? '$' + n.toFixed(2) : '$' + n);
 
-/* ================= LOADER STATE ================= */
-const loadSteps = { three:false, env:false, labels:false, models:false, fonts:false, frame:false, cuts:false };
-const loadMsgs = { three:'Pouring the serum', env:'Setting the light', labels:'Printing the labels', models:'Shaping the glass', fonts:'Setting the type', frame:'First look', cuts:'Cutting the cards' };
-let loadDone = 0;
-const loadTotal = Object.keys(loadSteps).length;
-function stepDone(key){
-  if (loadSteps[key]) return;
-  loadSteps[key] = true; loadDone++;
-  const pct = Math.round(loadDone / loadTotal * 100);
-  document.getElementById('loadPct').textContent = pct + '%';
-  document.getElementById('dropFill').style.height = Math.max(6, pct) + '%';
-  document.getElementById('loadMsg').textContent = loadMsgs[key] || '';
-  if (loadDone === loadTotal) reveal();
-}
-
-/* ================= LENIS (created stopped) ================= */
+/* ================= LENIS ================= */
 let lenis = null;
 if (!reduced && window.Lenis) {
   lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-  lenis.stop();
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -619,7 +573,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 container.appendChild(renderer.domElement);
-stepDone('three');
+
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -630,7 +584,7 @@ camera.lookAt(0, 0.15, 0);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-stepDone('env');
+
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x0A2027, 0.55));
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3.5, 5, 4); scene.add(key);
@@ -713,7 +667,7 @@ function makeJar() {
 const stage = new THREE.Group(); scene.add(stage);
 const serum = makeSerum(); const moist = makeJar();
 stage.add(serum); stage.add(moist);
-stepDone('labels'); stepDone('models');
+
 
 const rig = {
   serum: { x: 0, y: 0, z: 0, ry: 0, s: 1, o: 1 },
@@ -807,7 +761,7 @@ function captureCutouts() {
   serum.visible = moist.visible = true;
   Object.assign(rig.serum, prev.serum); Object.assign(rig.moist, prev.moist);
   applyRig();
-  stepDone('cuts');
+  
 }
 
 /* ================= HERO CAROUSEL ================= */
@@ -991,7 +945,7 @@ function animate() {
   pos.needsUpdate = true;
   applyRig();
   renderer.render(scene, camera);
-  if (firstFrame) { firstFrame = false; stepDone('frame'); captureCutouts(); }
+  if (firstFrame) { firstFrame = false; captureCutouts(); }
 }
 applyRig();
 animate();
@@ -1003,45 +957,19 @@ window.addEventListener('resize', () => {
   PORTRAIT = window.innerWidth / window.innerHeight < 0.85;
   if (heroMode) camRig.z = PORTRAIT ? 9.8 : 7.4;
 });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => stepDone('fonts')); else stepDone('fonts');
 
-/* ================= REVEAL ================= */
-let revealed = false;
-function reveal() {
-  if (revealed) return; revealed = true;
-  const loader = document.getElementById('loader');
-  const drop = document.getElementById('dropWrap');
-  const rect = drop.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-  const bits = [];
-  for (let i = 0; i < 16; i++) {
-    const b = document.createElement('div');
-    b.className = 'burstbit';
-    b.style.left = cx + 'px'; b.style.top = cy + 'px';
-    b.style.background = i % 3 ? 'var(--acc)' : 'var(--coral)';
-    document.body.appendChild(b); bits.push(b);
-  }
-  const tl = gsap.timeline();
-  tl.to(drop, { scale: 1.25, duration: 0.35, ease: 'power2.out' })
-    .to(drop, { scale: 0.6, autoAlpha: 0, duration: 0.3, ease: 'power2.in' }, '+=0.05')
-    .add(() => {
-      bits.forEach((b, i) => {
-        const ang = (i / bits.length) * Math.PI * 2, dist = 90 + Math.random() * 130;
-        gsap.to(b, { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist - 40, rotation: Math.random() * 260, autoAlpha: 0, duration: 0.85, ease: 'power2.out', onComplete: () => b.remove() });
-      });
-    }, '<')
-    .to(['#loadPct', '#loadMsg', '#loader .wordmark'], { autoAlpha: 0, y: -14, duration: 0.3 }, '<')
-    .to(loader, { yPercent: -100, duration: 0.85, ease: 'power3.inOut', delay: 0.25 })
-    .add(() => {
-      loader.style.display = 'none';
-      if (lenis) lenis.start();
-      restartAuto();
-      buildScroll();
-      ScrollTrigger.refresh();
-      gsap.fromTo('#hero h1', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out' });
-      gsap.fromTo('#heroSub', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.12, ease: 'power3.out' });
-      gsap.fromTo('#heroPanel', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.22, ease: 'power3.out' });
-    });
+/* ================= INTRO (no loading gate: the page is
+   usable from the first paint and the 3D joins in as it
+   becomes ready) ================= */
+{
+  restartAuto();
+  buildScroll();
+  ScrollTrigger.refresh();
+  gsap.fromTo('#hero h1', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out' });
+  gsap.fromTo('#heroSub', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.12, ease: 'power3.out' });
+  gsap.fromTo('#heroPanel', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.22, ease: 'power3.out' });
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  setTimeout(() => ScrollTrigger.refresh(), 800);
 }
 
 /* ================= RAIL ================= */
